@@ -1,0 +1,573 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:system-ui,sans-serif;color:#1a1a1a;}
+.shell{border:0.5px solid #e5e5e5;border-radius:12px;overflow:hidden;}
+.top-bar{background:#1A2C4E;padding:0 1.25rem;display:flex;align-items:center;justify-content:space-between;height:52px;}
+.brand{display:flex;align-items:center;gap:10px;}
+.logo{width:30px;height:30px;border:1.5px solid #C4933F;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#C4933F;}
+.bn{font-size:12px;font-weight:700;color:#fff;letter-spacing:.04em;}
+.bs2{font-size:10px;color:#C4933F;letter-spacing:.07em;text-transform:uppercase;}
+.tr{text-align:right;font-size:10px;color:rgba(255,255,255,.6);}
+.nav{display:flex;border-bottom:2px solid #C4933F;background:#f8f8f6;overflow-x:auto;}
+.nt{padding:11px 16px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#888;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;margin-bottom:-2px;}
+.nt:hover{color:#444;}.nt.active{color:#1A2C4E;border-bottom-color:#C4933F;background:#fff;}
+.pg{display:none;padding:1.25rem;}.pg.active{display:block;}
+.ph{margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:0.5px solid #e5e5e5;display:flex;justify-content:space-between;align-items:flex-start;}
+.pt{font-size:20px;font-weight:700;color:#1A2C4E;}.ps{font-size:12px;color:#888;margin-top:3px;}
+.bdg{padding:3px 9px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;display:inline-block;}
+.bs{background:#e6f5ee;color:#1a6e3c;}.bw{background:#fef4e6;color:#854F0B;}.bd{background:#fce8e8;color:#a32d2d;}.bi{background:#e6f0fc;color:#0c447c;}.bg2{background:#FAF3E0;color:#854F0B;}.bn2{background:#f5f5f3;color:#666;border:0.5px solid #e5e5e5;}
+.card{background:#fff;border:0.5px solid #e5e5e5;border-radius:10px;padding:1.25rem;margin-bottom:1.25rem;}
+.ct{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#888;margin-bottom:.875rem;display:flex;align-items:center;justify-content:space-between;}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;margin-bottom:1.25rem;}
+.three{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:1rem;margin-bottom:1.25rem;}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin-bottom:1.25rem;}
+.sec{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#C4933F;margin:14px 0 8px;padding-bottom:3px;border-bottom:1px solid #FAF3E0;}
+.sec:first-child{margin-top:0;}
+.fld{display:flex;gap:12px;padding:7px 0;border-bottom:0.5px solid #f0f0ee;}.fld:last-child{border-bottom:none;}
+.fl{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#888;width:145px;flex-shrink:0;padding-top:2px;}
+.fv{font-size:12px;flex:1;line-height:1.5;color:#333;}
+.blk{border-left:3px solid #C4933F;padding:8px 12px;margin-bottom:8px;background:#FAF3E0;border-radius:0 8px 8px 0;}
+.bt{font-size:12px;font-weight:700;margin-bottom:2px;color:#854F0B;}
+.bb{font-size:11px;color:#6b3500;line-height:1.5;}
+.tbl{width:100%;border-collapse:collapse;}
+.tbl th{background:#1A2C4E;color:#fff;padding:7px 10px;text-align:left;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;}
+.tbl td{font-size:11px;padding:8px 10px;border-bottom:0.5px solid #f0f0ee;vertical-align:top;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:hover td{background:#fafaf8;}
+.pbw{width:100%;background:#e5e5e5;border-radius:3px;height:6px;overflow:hidden;margin-top:3px;}
+.pb{height:6px;border-radius:3px;}.pbg{background:#1d9e75;}.pba{background:#BA7517;}.pbr{background:#e24b4a;}
+.met{background:#f8f8f6;border-radius:8px;padding:1rem;position:relative;overflow:hidden;}
+.met::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:#C4933F;}
+.ml{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#888;margin-bottom:4px;}
+.mv{font-size:22px;font-weight:700;font-family:monospace;line-height:1;}
+.md{font-size:11px;margin-top:2px;color:#888;}
+.chk{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:0.5px solid #f0f0ee;}
+.chk:last-child{border-bottom:none;}
+.ci{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;margin-top:1px;}
+.cy{background:#e6f5ee;color:#1a6e3c;}.cp{background:#fef4e6;color:#854F0B;}.cn{background:#fce8e8;color:#a32d2d;}
+.ck-b{flex:1;}.ck-t{font-size:12px;font-weight:600;}.ck-d{font-size:11px;color:#666;margin-top:2px;line-height:1.4;}
+
+/* TRAINING */
+.course-card{background:#f8f8f6;border-radius:8px;padding:12px;border-left:4px solid;margin-bottom:8px;}
+.cc-mandatory{border-color:#e24b4a;}
+.cc-role{border-color:#C4933F;}
+.cc-advanced{border-color:#185fa5;}
+.cc-title{font-size:12px;font-weight:700;margin-bottom:2px;}
+.cc-mandatory .cc-title{color:#a32d2d;}.cc-role .cc-title{color:#854F0B;}.cc-advanced .cc-title{color:#0c447c;}
+.cc-body{font-size:11px;color:#555;line-height:1.5;}
+.cc-meta{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;align-items:center;}
+
+/* ROLE CARDS */
+.role-card{background:#fff;border:1px solid #e5e5e5;border-radius:10px;padding:14px;}
+.rc-badge{display:inline-block;padding:3px 9px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px;}
+.rc-board{background:#F3F0FA;color:#5b3fa8;}.rc-exco{background:#FAF3E0;color:#854F0B;}.rc-grc{background:#e6f0fc;color:#0c447c;}.rc-hod{background:#e6f5ee;color:#1a6e3c;}.rc-staff{background:#f5f5f3;color:#444;border:0.5px solid #ddd;}
+.rc-name{font-size:13px;font-weight:700;margin-bottom:4px;color:#1A2C4E;}
+.rc-must{font-size:11px;color:#333;margin-bottom:3px;}
+.rc-must strong{color:#a32d2d;}
+.rc-must-item{display:flex;align-items:flex-start;gap:6px;font-size:11px;color:#444;margin-bottom:3px;line-height:1.4;}
+.rc-must-item::before{content:'✓';color:#1d9e75;font-weight:700;flex-shrink:0;}
+.rc-must-item.no::before{content:'✗';color:#e24b4a;}
+
+/* CULTURE ASSESSMENT */
+.culture-dim{background:#f8f8f6;border-radius:8px;padding:12px;margin-bottom:8px;}
+.cd-title{font-size:12px;font-weight:700;margin-bottom:3px;color:#1A2C4E;}
+.cd-body{font-size:11px;color:#555;line-height:1.5;margin-bottom:6px;}
+.cd-score-row{display:flex;align-items:center;gap:10px;}
+.cd-label{font-size:10px;color:#888;width:80px;flex-shrink:0;}
+.cd-val{font-family:monospace;font-size:12px;font-weight:700;width:36px;flex-shrink:0;}
+.cd-target{font-size:10px;color:#888;}
+
+/* COMM PLAN */
+.comm-item{display:flex;gap:10px;padding:9px 0;border-bottom:0.5px solid #f0f0ee;}
+.comm-item:last-child{border-bottom:none;}
+.comm-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;margin-top:4px;}
+.cd-b{background:#185fa5;}.cd-g{background:#1d9e75;}.cd-a{background:#BA7517;}.cd-p{background:#9b8dd4;}
+.comm-body{flex:1;}
+.comm-title{font-size:12px;font-weight:700;margin-bottom:2px;}
+.comm-desc{font-size:11px;color:#555;line-height:1.4;}
+
+/* INCENTIVES */
+.incentive-box{border-radius:8px;padding:12px;border:1px solid;}
+.ib-align{background:#e6f5ee;border-color:#1d9e75;}
+.ib-misalign{background:#fce8e8;border-color:#e24b4a;}
+.ib-neutral{background:#f5f5f3;border-color:#ddd;}
+.ib-title{font-size:12px;font-weight:700;margin-bottom:4px;}
+.ib-align .ib-title{color:#1a6e3c;}.ib-misalign .ib-title{color:#a32d2d;}.ib-neutral .ib-title{color:#444;}
+.ib-body{font-size:11px;line-height:1.5;}
+.ib-align .ib-body{color:#1a6e3c;}.ib-misalign .ib-body{color:#a32d2d;}.ib-neutral .ib-body{color:#555;}
+
+/* CULTURE RADAR (simple HTML) */
+.radar-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.radar-dim{display:flex;align-items:center;gap:10px;padding:8px;background:#f8f8f6;border-radius:8px;}
+.rd-label{font-size:11px;font-weight:600;min-width:110px;color:#1A2C4E;}
+.rd-bar-wrap{flex:1;}
+.rd-bar-bg{height:8px;background:#e5e5e5;border-radius:4px;overflow:hidden;}
+.rd-bar{height:8px;border-radius:4px;}
+.rd-vals{display:flex;justify-content:space-between;font-size:10px;color:#888;margin-top:2px;}
+.rd-score{font-family:monospace;font-size:11px;font-weight:700;min-width:32px;text-align:right;}
+</style>
+
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">GRC people culture and adoption — training programme, role-based responsibilities, risk culture assessment, communications plan, and incentives and behavioural alignment</h2>
+
+<div class="shell">
+<div class="top-bar">
+  <div class="brand">
+    <div class="logo">DG</div>
+    <div><div class="bn">People, culture and adoption</div><div class="bs2">What makes GRC real — beyond the documents</div></div>
+  </div>
+  <div class="tr">Group Holdings (Pty) Ltd · Divan Gerber · July 2025</div>
+</div>
+
+<div class="nav">
+  <div class="nt active" onclick="showPg('training')">GRC training programme</div>
+  <div class="nt" onclick="showPg('roles')">Role-based responsibilities</div>
+  <div class="nt" onclick="showPg('culture')">Risk culture assessment</div>
+  <div class="nt" onclick="showPg('comms')">Communications plan</div>
+  <div class="nt" onclick="showPg('incentives')">Incentives and alignment</div>
+</div>
+
+<!-- ══════════ TRAINING ══════════ -->
+<div id="pg-training" class="pg active">
+  <div class="ph">
+    <div><div class="pt">GRC training programme</div><div class="ps">Structured, role-differentiated learning — not a once-a-year box-tick · Regulatory compliance and genuine capability building</div></div>
+    <span class="bdg bg2">3 tiers · 12 courses</span>
+  </div>
+
+  <div class="blk"><div class="bt">Why training is a regulatory obligation — not optional professional development</div><div class="bb">FICA s43 requires that all employees of accountable institutions receive appropriate training on their AML/CTF obligations. POPIA requires that staff processing personal information understand their duties. FSCA's fit and proper requirements mandate ongoing CPD for all Key Individuals. These are not aspirational — they are licence conditions. The 12% FICA training gap identified in AF-2025-09 was an audit finding because training completion is a regulatory control, not an HR metric.</div></div>
+
+  <div class="four">
+    <div class="met"><div class="ml">Total staff trained YTD</div><div class="mv" style="color:#854F0B;">88%</div><div class="md">Target: 98% by 31 Jul</div></div>
+    <div class="met"><div class="ml">Mandatory courses</div><div class="mv">4</div><div class="md">All staff annually</div></div>
+    <div class="met"><div class="ml">Role-specific courses</div><div class="mv">5</div><div class="md">Targeted by role</div></div>
+    <div class="met"><div class="ml">KI CPD — GRC team</div><div class="mv" style="color:#854F0B;">32/30h</div><div class="md">Divan Gerber · Naledi 2h gap</div></div>
+  </div>
+
+  <div class="two">
+    <div>
+      <div class="ct" style="margin-bottom:10px;">Tier 1 — mandatory all-staff (annually)</div>
+      <div class="course-card cc-mandatory">
+        <div class="cc-title">FICA and AML awareness</div>
+        <div class="cc-body">What money laundering and terrorist financing look like in practice. How to identify red flags. The 15-day STR obligation. What staff must do (and must not do) when they suspect a client. Includes the PEP and sanctions screening obligations. MLCO delivers live session + e-learning assessment. Minimum pass mark: 80%.</div>
+        <div class="cc-meta"><span class="bdg bd" style="font-size:9px;">Mandatory</span><span class="bdg bn2" style="font-size:9px;">2 hours</span><span class="bdg bn2" style="font-size:9px;">Annual — July deadline</span><span class="bdg bw" style="font-size:9px;">88% complete — 31 Jul deadline</span></div>
+      </div>
+      <div class="course-card cc-mandatory">
+        <div class="cc-title">POPIA and data privacy</div>
+        <div class="cc-body">What personal information is. The eight processing conditions. Staff rights and obligations. How to handle a data subject request. What to do if you suspect a data breach — including the 72-hour notification obligation. Covers client data, employee data, and pension fund member data. Assessment mandatory.</div>
+        <div class="cc-meta"><span class="bdg bd" style="font-size:9px;">Mandatory</span><span class="bdg bn2" style="font-size:9px;">1.5 hours</span><span class="bdg bn2" style="font-size:9px;">Annual — March</span><span class="bdg bs" style="font-size:9px;">96% complete</span></div>
+      </div>
+      <div class="course-card cc-mandatory">
+        <div class="cc-title">Ethics, conduct and whistle-blowing</div>
+        <div class="cc-body">The Group's values and code of conduct. What constitutes a conflict of interest and how to declare one. The whistle-blower protection policy. What the ethics hotline is and how to use it anonymously. Consequences of misconduct. Examples of conduct violations drawn from real SA financial sector cases.</div>
+        <div class="cc-meta"><span class="bdg bd" style="font-size:9px;">Mandatory</span><span class="bdg bn2" style="font-size:9px;">1 hour</span><span class="bdg bn2" style="font-size:9px;">Annual — February</span><span class="bdg bs" style="font-size:9px;">100% complete</span></div>
+      </div>
+      <div class="course-card cc-mandatory">
+        <div class="cc-title">Cyber security awareness</div>
+        <div class="cc-body">Phishing recognition and the group's 11% failure rate (benchmark: &lt;15%). Password hygiene. Device security for remote workers. Social engineering tactics. What to do if you click a suspicious link. Reporting procedure for suspected cyber incidents. Includes a live phishing simulation as part of the programme.</div>
+        <div class="cc-meta"><span class="bdg bd" style="font-size:9px;">Mandatory</span><span class="bdg bn2" style="font-size:9px;">1.5 hours</span><span class="bdg bn2" style="font-size:9px;">Annual — September</span><span class="bdg bs" style="font-size:9px;">94% complete</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="ct" style="margin-bottom:10px;">Tier 2 — role-specific (targeted audiences)</div>
+      <div class="course-card cc-role">
+        <div class="cc-title">Risk management for HODs — practical risk ownership</div>
+        <div class="cc-body">What it means to own a risk. How to complete the MSA accurately. How to read your quarterly risk owner report. What GRC expects from you — and what you can escalate to GRC vs what you must resolve yourself. Delivered by Risk Manager. Case study: how a HOD would have handled RCF-2025-007 better.</div>
+        <div class="cc-meta"><span class="bdg bw" style="font-size:9px;">HODs</span><span class="bdg bn2" style="font-size:9px;">3 hours</span><span class="bdg bn2" style="font-size:9px;">Annual — January</span><span class="bdg bs" style="font-size:9px;">7/7 HODs complete</span></div>
+      </div>
+      <div class="course-card cc-role">
+        <div class="cc-title">CDD and onboarding compliance — Distribution team</div>
+        <div class="cc-body">The CDD checklist v4.2 in detail — every field and why it matters. How to identify PEPs and connected entities. What triggers EDD. The R1M MLCO gate. What to do when a client gives incomplete information. Case study: RCF-2025-007 — the exact fields that were missed and the consequences. Pass mark: 85%.</div>
+        <div class="cc-meta"><span class="bdg bw" style="font-size:9px;">Distribution</span><span class="bdg bn2" style="font-size:9px;">4 hours</span><span class="bdg bn2" style="font-size:9px;">Semi-annual</span><span class="bdg bs" style="font-size:9px;">All Distribution complete — post-RCF</span></div>
+      </div>
+      <div class="course-card cc-role">
+        <div class="cc-title">Pension fund trustee training</div>
+        <div class="cc-body">Fiduciary duties under the Pension Funds Act. The s37C process for death benefits. Regulation 28 investment limits. Conflicts of interest for trustees. Trustee liability. FSCA's expectations of a well-functioning trustee board. IIA-aligned trustee evaluation standards. All four trustees complete annually.</div>
+        <div class="cc-meta"><span class="bdg bw" style="font-size:9px;">Trustees (4)</span><span class="bdg bn2" style="font-size:9px;">Full day</span><span class="bdg bn2" style="font-size:9px;">Annual — March</span><span class="bdg bs" style="font-size:9px;">4/4 trustees complete</span></div>
+      </div>
+      <div class="course-card cc-role">
+        <div class="cc-title">IT security and ITGC awareness — IT team</div>
+        <div class="cc-body">COSO and COBIT framework for IT general controls. Privileged access management. Change management procedures. Backup and recovery testing. IRP obligations. What the external and internal auditors test during ITGC reviews. How to evidence controls properly.</div>
+        <div class="cc-meta"><span class="bdg bw" style="font-size:9px;">IT team</span><span class="bdg bn2" style="font-size:9px;">3 hours</span><span class="bdg bn2" style="font-size:9px;">Annual</span><span class="bdg bs" style="font-size:9px;">IT team complete</span></div>
+      </div>
+      <div class="course-card cc-role">
+        <div class="cc-title">Finance and investment compliance — CFO and Finance team</div>
+        <div class="cc-body">SARB return obligations. Dual authorisation controls. SOD requirements for journal entries. Regulation 28 monitoring obligations for Finance. DOA matrix application. Anti-fraud controls in payment processing. Covers all financial controls tested in the annual ITGC and external audit.</div>
+        <div class="cc-meta"><span class="bdg bw" style="font-size:9px;">Finance / CFO</span><span class="bdg bn2" style="font-size:9px;">2.5 hours</span><span class="bdg bn2" style="font-size:9px;">Annual</span><span class="bdg bs" style="font-size:9px;">Finance team complete</span></div>
+      </div>
+      <div class="ct" style="margin-bottom:10px;margin-top:14px;">Tier 3 — advanced and Board-level</div>
+      <div class="course-card cc-advanced">
+        <div class="cc-title">Board and ARC — GRC and regulatory induction</div>
+        <div class="cc-body">The regulatory landscape for SA FSPs — FSCA, SARB, FIC, Information Regulator. The Group's risk appetite framework and how the Board exercises its risk oversight role. How to read the quarterly GRC Board report. The Board's personal liability for governance failures. FSCA expectations of non-executive directors under COFI. Technology NED induction pending appointment.</div>
+        <div class="cc-meta"><span class="bdg bi" style="font-size:9px;">Board / NEDs</span><span class="bdg bn2" style="font-size:9px;">Half day</span><span class="bdg bn2" style="font-size:9px;">On appointment + annual update</span><span class="bdg bw" style="font-size:9px;">Cyber update — Sep 2025</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRAINING EFFECTIVENESS -->
+  <div class="card">
+    <div class="ct">Training effectiveness — beyond completion rates</div>
+    <div class="three">
+      <div>
+        <div style="font-size:12px;font-weight:700;color:#1A2C4E;margin-bottom:8px;">How we measure training effectiveness</div>
+        <div class="chk"><div class="ci cy">✓</div><div class="ck-b"><div class="ck-t">Pre and post assessment scores</div><div class="ck-d">Every mandatory course has a knowledge assessment. We track score improvement (not just pass/fail) to identify whether learning actually occurred or staff were guessing.</div></div></div>
+        <div class="chk"><div class="ci cy">✓</div><div class="ck-b"><div class="ck-t">Phishing simulation results</div><div class="ck-d">The cyber awareness training effectiveness is measured by live phishing simulation click rates. Current 11% failure rate is tracked quarterly — a declining trend means training is working.</div></div></div>
+        <div class="chk"><div class="ci cy">✓</div><div class="ck-b"><div class="ck-t">Near-miss and incident triggers</div><div class="ck-d">We track whether incidents involve trained vs untrained staff. RCF-2025-007 revealed a training gap on EFT non-matching entity names — specific training has since been added to the CDD programme.</div></div></div>
+        <div class="chk"><div class="ci cp">~</div><div class="ck-b"><div class="ck-t">Management observation</div><div class="ck-d">HODs are asked during the quarterly risk workshop whether they observe changed behaviour — not just whether staff attended a course. This is currently informal. Will be structured in FY2026.</div></div></div>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:#1A2C4E;margin-bottom:8px;">Current training completion — July 2025</div>
+        <div style="margin-bottom:7px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px;"><span>FICA / AML — all staff</span><span style="font-family:monospace;">88%</span></div><div class="pbw"><div class="pb pba" style="width:88%;"></div></div></div>
+        <div style="margin-bottom:7px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px;"><span>POPIA — all staff</span><span style="font-family:monospace;">96%</span></div><div class="pbw"><div class="pb pbg" style="width:96%;"></div></div></div>
+        <div style="margin-bottom:7px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px;"><span>Ethics and conduct — all staff</span><span style="font-family:monospace;">100%</span></div><div class="pbw"><div class="pb pbg" style="width:100%;"></div></div></div>
+        <div style="margin-bottom:7px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px;"><span>Cyber awareness — all staff</span><span style="font-family:monospace;">94%</span></div><div class="pbw"><div class="pb pbg" style="width:94%;"></div></div></div>
+        <div style="margin-bottom:7px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px;"><span>Risk management — HODs (7)</span><span style="font-family:monospace;">100%</span></div><div class="pbw"><div class="pb pbg" style="width:100%;"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px;"><span>CDD and onboarding — Distribution</span><span style="font-family:monospace;">100%</span></div><div class="pbw"><div class="pb pbg" style="width:100%;"></div></div></div>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:#1A2C4E;margin-bottom:8px;">Enforcement — what happens when training is not completed</div>
+        <div style="background:#fce8e8;border-radius:8px;padding:10px;margin-bottom:8px;font-size:11px;color:#a32d2d;"><strong>Day 20 (2/3 of the cycle):</strong> Automated reminder email to staff member and HR. Line manager receives a non-completion notification — it is their responsibility to follow up, not only GRC's.</div>
+        <div style="background:#fef4e6;border-radius:8px;padding:10px;margin-bottom:8px;font-size:11px;color:#854F0B;"><strong>Day 25:</strong> Formal letter from Divan Gerber to the line manager citing the regulatory obligation (FICA s43). This letter goes into the staff member's HR file. Most staff complete training at this point.</div>
+        <div style="background:#f5f5f3;border-radius:8px;padding:10px;font-size:11px;color:#444;"><strong>Day 30 (deadline):</strong> Non-completers have access to client-facing systems restricted until training is completed. This is a system-enforced control — not a manual decision. The restriction is logged and reported to the ARC as a control activation event.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ ROLES ══════════ -->
+<div id="pg-roles" class="pg">
+  <div class="ph">
+    <div><div class="pt">Role-based GRC responsibilities</div><div class="ps">Every person's specific GRC obligations — tailored by role, not generic. Ignorance of obligations is not an acceptable defence.</div></div>
+    <span class="bdg bg2">5 role levels</span>
+  </div>
+
+  <div class="blk"><div class="bt">The critical distinction — GRC responsibilities vs GRC operations</div><div class="bb">Every person in the organisation has GRC responsibilities — but very few are in the GRC team. A Distribution Advisor has specific CDD obligations. The CFO has dual sign-off obligations. The CEO has the obligation to escalate material events to the ARC. None of these can be delegated to GRC. This page defines exactly what each role is responsible for — so there is no ambiguity about who owns what.</div></div>
+
+  <div class="three">
+    <div class="role-card">
+      <span class="rc-badge rc-board">Board and ARC</span>
+      <div class="rc-name">Board of Directors and ARC</div>
+      <div class="sec">Must do</div>
+      <div class="rc-must-item">Approve and reaffirm the GRC programme charter annually</div>
+      <div class="rc-must-item">Set and review the Group risk appetite statement annually</div>
+      <div class="rc-must-item">Receive and challenge the quarterly GRC Board report</div>
+      <div class="rc-must-item">Approve the GRC and IA budgets and resource plans</div>
+      <div class="rc-must-item">Act on material GRC escalations within agreed timeframes</div>
+      <div class="rc-must-item">Approve the annual internal audit plan and universe</div>
+      <div class="rc-must-item">Participate in annual Board GRC / regulatory training</div>
+      <div class="sec">Must not do</div>
+      <div class="rc-must-item no">Filter or alter GRC's independent reports before receiving them</div>
+      <div class="rc-must-item no">Instruct GRC to conceal or downgrade a finding</div>
+      <div class="rc-must-item no">Allow management to appoint or remove the CAE without ARC approval</div>
+    </div>
+    <div class="role-card">
+      <span class="rc-badge rc-exco">CEO and ExCo</span>
+      <div class="rc-name">CEO and Executive Committee</div>
+      <div class="sec">Must do</div>
+      <div class="rc-must-item">Sign the GRC programme charter and risk appetite statement annually</div>
+      <div class="rc-must-item">Receive and act on the monthly ExCo GRC dashboard</div>
+      <div class="rc-must-item">Escalate critical events to the ARC Chair within 4 hours</div>
+      <div class="rc-must-item">Approve GRC budget requests before Board submission</div>
+      <div class="rc-must-item">Champion a culture where staff escalate concerns without fear</div>
+      <div class="rc-must-item">Complete all mandatory GRC training courses annually</div>
+      <div class="rc-must-item">Confirm AML and compliance-critical hires (MLCO, Compliance Officer)</div>
+      <div class="sec">Must not do</div>
+      <div class="rc-must-item no">Prevent or delay GRC's direct access to the ARC Chair</div>
+      <div class="rc-must-item no">Reduce GRC budget below the regulatory adequacy threshold without ARC approval</div>
+      <div class="rc-must-item no">Pressure GRC to soften a compliance opinion or audit finding</div>
+    </div>
+    <div class="role-card">
+      <span class="rc-badge rc-grc">GRC team</span>
+      <div class="rc-name">Head of GRC and GRC team</div>
+      <div class="sec">Must do</div>
+      <div class="rc-must-item">Maintain the Group Risk Register, KRI library, and control effectiveness register</div>
+      <div class="rc-must-item">Produce all GRC reports to their audience on time, every time</div>
+      <div class="rc-must-item">Challenge first-line risk ratings and MSA self-assessments when evidence does not support them</div>
+      <div class="rc-must-item">Escalate critical events to the ARC Chair without CEO intermediation when required</div>
+      <div class="rc-must-item">Manage all regulatory correspondence as the sole point of contact</div>
+      <div class="rc-must-item">Maintain the KI CPD records for all FSCA-approved individuals</div>
+      <div class="rc-must-item">Update the lessons learned log within 10 days of any major event</div>
+      <div class="sec">Must not do</div>
+      <div class="rc-must-item no">Operate first-line controls or process transactions</div>
+      <div class="rc-must-item no">Approve its own performance assessment without ARC Chair input</div>
+      <div class="rc-must-item no">Self-close an issue without independent evidence verification</div>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="role-card">
+      <span class="rc-badge rc-hod">Department Heads (HODs)</span>
+      <div class="rc-name">All 7 Department Heads — first line</div>
+      <div style="font-size:11px;color:#555;margin-bottom:10px;line-height:1.5;">HODs are the most important GRC actors in the organisation. They own the risks. They operate the controls. GRC monitors them — but the programme succeeds or fails based on how seriously HODs take their first-line risk ownership obligations.</div>
+      <div class="sec">Must do</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+        <div>
+          <div class="rc-must-item">Own all risks in their BU risk register — personally, not delegated to a team member</div>
+          <div class="rc-must-item">Complete the quarterly MSA accurately and on time — not optimistically</div>
+          <div class="rc-must-item">Report incidents to GRC within 24 hours of identification</div>
+          <div class="rc-must-item">Ensure their team completes all mandatory GRC training by the deadline</div>
+        </div>
+        <div>
+          <div class="rc-must-item">Implement corrective actions by agreed target dates — not "as soon as possible"</div>
+          <div class="rc-must-item">Attend quarterly risk review sessions with the Risk Manager</div>
+          <div class="rc-must-item">Read their personalised quarterly risk owner report and act on its findings</div>
+          <div class="rc-must-item">Escalate budget constraints that prevent control implementation to the CEO</div>
+        </div>
+      </div>
+      <div class="sec">Must not do</div>
+      <div class="rc-must-item no">Rate their BU controls as effective without evidence — GRC tests and verifies</div>
+      <div class="rc-must-item no">Withhold incident information from GRC or delay reporting to "manage" the situation first</div>
+      <div class="rc-must-item no">Delegate their MSA sign-off to a direct report — the HOD personally attests</div>
+    </div>
+    <div class="role-card">
+      <span class="rc-badge rc-staff">All staff</span>
+      <div class="rc-name">Every employee of the Group</div>
+      <div style="font-size:11px;color:#555;margin-bottom:10px;line-height:1.5;">GRC is not a GRC team function. Every employee participates in the risk management programme through their daily decisions — whether to cut corners, whether to flag a concern, whether to complete training on time. Culture is the aggregate of thousands of individual daily decisions.</div>
+      <div class="sec">The non-negotiable five</div>
+      <div class="chk"><div class="ci cy">1</div><div class="ck-b"><div class="ck-t">Complete all mandatory GRC training courses by the deadline</div><div class="ck-d">FICA, POPIA, Ethics, Cyber — annually. These are regulatory requirements, not personal development choices. Non-completion results in system access restrictions.</div></div></div>
+      <div class="chk"><div class="ci cy">2</div><div class="ck-b"><div class="ck-t">Report any suspected misconduct, fraud, or policy breach immediately</div><div class="ck-d">To your line manager, to GRC directly, or anonymously via the ethics hotline. You are protected by the Whistle-blower Policy (GOV-005) regardless of seniority of the person you are reporting.</div></div></div>
+      <div class="chk"><div class="ci cy">3</div><div class="ck-b"><div class="ck-t">Handle client and colleague personal information with care</div><div class="ck-d">POPIA creates personal obligations for every employee who processes personal data — not just for the Privacy Officer. "I didn't know" is not a defence to the Information Regulator.</div></div></div>
+      <div class="chk"><div class="ci cy">4</div><div class="ck-b"><div class="ck-t">Follow the CDD procedure for every client — no exceptions for "known" clients</div><div class="ck-d">RCF-2025-007 occurred because a process was skipped for a seemingly straightforward client. The CDD checklist v4.2 is mandatory for every onboarding, regardless of client familiarity or urgency.</div></div></div>
+      <div class="chk"><div class="ci cy">5</div><div class="ck-b"><div class="ck-t">Declare all conflicts of interest — immediately and proactively</div><div class="ck-d">A conflict of interest declared is a managed risk. A conflict of interest concealed is a conduct violation. The annual COI register is mandatory for all staff — not just senior employees.</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ CULTURE ══════════ -->
+<div id="pg-culture" class="pg">
+  <div class="ph">
+    <div><div class="pt">Risk culture assessment</div><div class="ps">How the Group actually thinks about risk — measured, not assumed · Annual assessment · Baseline FY2024, current FY2025</div></div>
+    <span class="bdg bw">Overall culture score: 3.2/5</span>
+  </div>
+
+  <div class="blk"><div class="bt">What risk culture actually means — and why it is harder to build than a risk register</div><div class="bb">Risk culture is the set of shared values, beliefs, and behaviours that determine how the organisation actually responds to risk — not how it is supposed to respond according to the policies. A strong risk culture means staff escalate concerns without being asked, HODs give honest MSA ratings rather than optimistic ones, and management welcomes bad news early. A weak risk culture means the policies say the right things while the organisation quietly tolerates the opposite. You cannot audit your way to a strong risk culture. You build it through leadership, incentives, psychological safety, and sustained reinforcement.</div></div>
+
+  <div class="four">
+    <div class="met"><div class="ml">Overall culture score</div><div class="mv" style="color:#854F0B;">3.2</div><div class="md">Out of 5 · FY2025 assessment</div></div>
+    <div class="met"><div class="ml">FY2024 baseline</div><div class="mv">2.8</div><div class="md">Improvement of +0.4</div></div>
+    <div class="met"><div class="ml">FY2026 target</div><div class="mv" style="color:#1a6e3c;">3.8</div><div class="md">Requires CEO and ExCo buy-in</div></div>
+    <div class="met"><div class="ml">Dimensions assessed</div><div class="mv">8</div><div class="md">Annual staff survey + HOD interviews</div></div>
+  </div>
+
+  <!-- CULTURE RADAR (HTML bars) -->
+  <div class="card">
+    <div class="ct">Eight culture dimensions — current scores vs FY2026 targets</div>
+    <div class="radar-grid">
+      <div class="radar-dim">
+        <div class="rd-label">Tone from the top</div>
+        <div class="rd-bar-wrap">
+          <div class="rd-bar-bg"><div class="rd-bar" style="width:72%;background:#C4933F;"></div></div>
+          <div class="rd-vals"><span>0</span><span>Target: 4.2/5</span><span>5</span></div>
+        </div>
+        <div class="rd-score" style="color:#854F0B;">3.6</div>
+      </div>
+      <div class="radar-dim">
+        <div class="rd-label">Escalation culture</div>
+        <div class="rd-bar-wrap">
+          <div class="rd-bar-bg"><div class="rd-bar" style="width:60%;background:#BA7517;"></div></div>
+          <div class="rd-vals"><span>0</span><span>Target: 4.0/5</span><span>5</span></div>
+        </div>
+        <div class="rd-score" style="color:#854F0B;">3.0</div>
+      </div>
+      <div class="radar-dim">
+        <div class="rd-label">Psychological safety</div>
+        <div class="rd-bar-wrap">
+          <div class="rd-bar-bg"><div class="rd-bar" style="width:58%;background:#BA7517;"></div></div>
+          <div class="rd-vals"><span>0</span><span>Target: 4.0/5</span><span>5</span></div>
+        </div>
+        <div class="rd-score" style="color:#854F0B;">2.9</div>
+      </div>
+      <div class="radar-dim">
+        <div class="rd-label">Risk awareness</div>
+        <div class="rd-bar-wrap">
+          <div class="rd-bar-bg"><div class="rd-bar" style="width:66%;background:#C4933F;"></div></div>
+          <div class="rd-vals"><span>0</span><span>Target: 4.0/5</span><span>5</span></div>
+        </div>
+        <div class="rd-score" style="color:#854F0B;">3.3</div>
+      </div>
+      <div class="radar-dim">
+        <div class="rd-label">Accountability</div>
+        <div class="rd-bar-wrap">
+          <div class="rd-bar-bg"><div class="rd-bar" style="width:74%;background:#C4933F;"></div></div>
+          <div class="rd-vals"><span>0</span><span>Target: 4.2/5</span><span>5</span></div>
+        </div>
+        <div class="rd-score" style="color:#854F0B;">3.7</div>
+      </div>
+      <div class="radar-dim">
+        <div class="rd-label">Learning from failures</div>
+        <div class="rd-bar-wrap">
+          <div class="rd-bar-bg"><div class="rd-bar" style="width:62%;background:#BA7517;"></div></div>
+          <div class="rd-vals"><span>0</span><span>Target: 4.0/5</span><span>5</span></div>
+        </div>
+        <div class="rd-score" style="color:#854F0B;">3.1</div>
+      </div>
+      <div class="radar-dim">
+        <div class="rd-label">Regulatory attitude</div>
+        <div class="rd-bar-wrap">
+          <div class="rd-bar-bg"><div class="rd-bar" style="width:78%;background:#1d9e75;"></div></div>
+          <div class="rd-vals"><span>0</span><span>Target: 4.2/5</span><span>5</span></div>
+        </div>
+        <div class="rd-score" style="color:#1a6e3c;">3.9</div>
+      </div>
+      <div class="radar-dim">
+        <div class="rd-label">GRC as partner (not police)</div>
+        <div class="rd-bar-wrap">
+          <div class="rd-bar-bg"><div class="rd-bar" style="width:56%;background:#BA7517;"></div></div>
+          <div class="rd-vals"><span>0</span><span>Target: 4.0/5</span><span>5</span></div>
+        </div>
+        <div class="rd-score" style="color:#854F0B;">2.8</div>
+      </div>
+    </div>
+    <div style="margin-top:12px;padding:10px;background:#fef4e6;border-radius:8px;font-size:11px;color:#854F0B;"><strong>Key finding:</strong> The two lowest-scoring dimensions — "Psychological safety" (2.9) and "GRC as partner" (2.8) — are related. Staff do not fully trust that raising concerns will not have consequences, and they still perceive GRC as a compliance enforcer rather than a business partner. This is a leadership challenge as much as a GRC challenge. The CEO and HOD team must model the behaviour they want to see: welcoming early escalations, never penalising messengers, and demonstrating that GRC-raised concerns get resolved — not buried.</div>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <div class="ct">Culture assessment methodology</div>
+      <div class="fld"><div class="fl">Annual staff survey</div><div class="fv">Anonymous online survey — all staff. 24 questions mapped to 8 culture dimensions. Scale 1–5. Benchmarked against prior year. Administered by GRC in January. Results shared with Board and ExCo (aggregate only — no individual responses).</div></div>
+      <div class="fld"><div class="fl">HOD structured interviews</div><div class="fv">Divan Gerber conducts 30-minute structured interviews with each of the 7 HODs in Q1. Questions explore how HODs actually experience GRC, whether they feel comfortable raising concerns, and whether risk thinking is embedded in their BU decision-making.</div></div>
+      <div class="fld"><div class="fl">Behavioural indicators</div><div class="fv">Quantitative culture proxies: number of voluntary incident reports (vs detected), MSA score vs GRC challenge rate, whistle-blower hotline utilisation, first-time training completion rate (vs after reminder).</div></div>
+      <div class="fld"><div class="fl">Mystery whistle-blower test</div><div class="fv">Annually, GRC submits a low-risk test report via the ethics hotline to verify the process works end-to-end and that the response demonstrates psychological safety (not punitive). Results reported to ARC.</div></div>
+    </div>
+    <div class="card">
+      <div class="ct">Culture improvement priorities — FY2026</div>
+      <div class="culture-dim">
+        <div class="cd-title">Priority 1 — Psychological safety (currently 2.9/5)</div>
+        <div class="cd-body">Staff fear that raising concerns about peers or line managers will have career consequences despite the whistle-blower policy. CEO must publicly commend staff who raise concerns early — not just privately. GRC should share (anonymised) examples of how early escalations prevented larger problems. The whistle-blower mystery test result should be shared with all staff as evidence the system works.</div>
+        <div class="cd-score-row"><div class="cd-label">Current: 2.9</div><div class="pbw"><div class="pb pba" style="width:58%;"></div></div><div class="cd-target">Target: 4.0</div></div>
+      </div>
+      <div class="culture-dim">
+        <div class="cd-title">Priority 2 — GRC as partner, not police (currently 2.8/5)</div>
+        <div class="cd-body">HODs and staff still associate GRC contact primarily with compliance problems. GRC needs to be present in non-enforcement contexts — at HOD planning meetings, at team inductions, at distribution advisor development days. The quarterly HOD risk review should start with what the HOD can raise with GRC, not just with what GRC has found. GRC must be seen as a resource for HODs navigating complex situations, not only as an assessor of their performance.</div>
+        <div class="cd-score-row"><div class="cd-label">Current: 2.8</div><div class="pbw"><div class="pb pbr" style="width:56%;"></div></div><div class="cd-target">Target: 4.0</div></div>
+      </div>
+      <div class="culture-dim">
+        <div class="cd-title">Priority 3 — Learning from failures (currently 3.1/5)</div>
+        <div class="cd-body">The lessons learned log exists — but lessons are not visibly feeding back into changed practice in a way staff can see. After RCF-2025-007, GRC published a sanitised case study for all staff showing what changed and why. This approach should become standard: every major incident produces a "what we learned" communication that staff actually receive and can relate to their own work.</div>
+        <div class="cd-score-row"><div class="cd-label">Current: 3.1</div><div class="pbw"><div class="pb pba" style="width:62%;"></div></div><div class="cd-target">Target: 4.0</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ COMMS ══════════ -->
+<div id="pg-comms" class="pg">
+  <div class="ph">
+    <div><div class="pt">GRC communications plan</div><div class="ps">Structured communications for every audience — internal and external · Consistency builds credibility · Ad hoc GRC communication is a culture risk</div></div>
+    <span class="bdg bg2">5 audience channels</span>
+  </div>
+
+  <div class="blk"><div class="bt">Why a formal communications plan — not just email as needed</div><div class="bb">Without a structured communications plan, GRC engagement is reactive and inconsistent. Board members receive information at different times in different formats. HODs are not sure what GRC expects of them between quarterly reviews. Staff receive compliance messages sporadically and treat them as noise. A formal plan creates a predictable GRC presence — staff know when the annual awareness campaign lands, HODs know when their quarterly reports arrive, and the Board knows exactly what to expect and when. Predictability builds credibility.</div></div>
+
+  <div class="two">
+    <div class="card">
+      <div class="ct">Internal communications calendar</div>
+      <div class="sec">Board and ARC</div>
+      <div class="comm-item"><div class="comm-dot cd-b"></div><div class="comm-body"><div class="comm-title">Quarterly GRC Board report — 5 days before Board meeting</div><div class="comm-desc">Risk register status, compliance scorecard, material events, open findings, regulatory submissions, ARC resolutions sought. Divan Gerber authors. CEO reviews for factual accuracy only. Format: PDF report 15–20 pages. Always accompanied by a verbal 5-minute presentation.</div></div></div>
+      <div class="comm-item"><div class="comm-dot cd-b"></div><div class="comm-body"><div class="comm-title">Annual GRC programme report — January Board meeting</div><div class="comm-desc">Full-year performance, maturity assessment, FY plan, budget request, risk appetite reaffirmation, charter reaffirmation. The most comprehensive GRC document of the year. 15-minute Board presentation by Divan Gerber.</div></div></div>
+      <div class="comm-item"><div class="comm-dot cd-b"></div><div class="comm-body"><div class="comm-title">Material event notification — within 2–24 hours depending on severity</div><div class="comm-desc">ARC Chair called directly by Divan Gerber for critical events. Not filtered through the CEO. Not deferred to next meeting. Written Board notification within 48 hours of a red breach.</div></div></div>
+      <div class="sec">ExCo and management</div>
+      <div class="comm-item"><div class="comm-dot cd-g"></div><div class="comm-body"><div class="comm-title">Monthly ExCo dashboard — by 5th of each month</div><div class="comm-desc">One page only. Overall RAG, pillar status, top 3 ExCo actions, compliance scores, milestone tracker. Designed to be read in under 3 minutes. Any ExCo member action item is named — not generic.</div></div></div>
+      <div class="comm-item"><div class="comm-dot cd-g"></div><div class="comm-body"><div class="comm-title">Quarterly HOD risk owner reports — within 5 days of quarter-end</div><div class="comm-desc">Personalised per HOD — covers only their BU risks and controls. Not a Group-level document. Prepared by Thabo Mokoena, reviewed by Divan Gerber. HODs are expected to read and respond within 10 business days.</div></div></div>
+      <div class="comm-item"><div class="comm-dot cd-g"></div><div class="comm-body"><div class="comm-title">Regulatory change alerts — within 5 business days of identification</div><div class="comm-desc">Naledi Pieterse issues a written triage note when any new regulatory change is identified. Note covers: what changed, who it affects, what action is required and by when. Sent to CEO, relevant HOD, and Legal Counsel.</div></div></div>
+      <div class="sec">All staff</div>
+      <div class="comm-item"><div class="comm-dot cd-a"></div><div class="comm-body"><div class="comm-title">Annual GRC awareness campaign — February</div><div class="comm-desc">Summary of Group's compliance position — written as a staff letter from Divan Gerber, not a policy document. Key obligations for each role. How to escalate. Whistle-blower reminder. Accompanied by CEO message emphasising the culture the Group is building.</div></div></div>
+      <div class="comm-item"><div class="comm-dot cd-a"></div><div class="comm-body"><div class="comm-title">Post-incident learnings — within 10 days of major event closure</div><div class="comm-desc">Sanitised case study sent to all staff after any significant event. What happened, what was done, what changed, and what you should do if you see something similar. RCF-2025-007 case study issued to all staff May 2025 — well received.</div></div></div>
+      <div class="comm-item"><div class="comm-dot cd-a"></div><div class="comm-body"><div class="comm-title">Policy update notifications — within 5 days of approval</div><div class="comm-desc">Sibongile Mthembu sends all-staff or targeted notifications when policies are updated. Notification includes: what changed, why, effective date, where to find the policy, attestation deadline. No policy change takes effect silently.</div></div></div>
+    </div>
+    <div class="card">
+      <div class="ct">External communications protocol</div>
+      <div class="blk"><div class="bt">Sole regulator point of contact — Divan Gerber</div><div class="bb">All regulatory correspondence — incoming and outgoing — is channelled through Divan Gerber. No employee may respond to a regulator directly without GRC clearance. No regulator visit may proceed without Divan Gerber or a designated deputy present. This applies to FSCA, SARB, FIC, and the Information Regulator without exception.</div></div>
+      <div class="sec">Regulator response standards</div>
+      <div class="fld"><div class="fl">FSCA queries</div><div class="fv">Acknowledgement within 2 business days. Full response within 10 business days. All material responses reviewed by Legal Counsel before submission. Divan Gerber signs all FSCA correspondence personally.</div></div>
+      <div class="fld"><div class="fl">FIC queries</div><div class="fv">Acknowledgement within 1 business day. Full response within 5 business days. MLCO and Divan Gerber co-author all FIC correspondence. STR filings: within 15-day statutory deadline — no exceptions.</div></div>
+      <div class="fld"><div class="fl">Information Regulator</div><div class="fv">Acknowledgement within 2 business days. Data breach notification within 72 hours of confirmed breach — not "as soon as convenient". Privacy Officer and Divan Gerber co-author. Legal Counsel reviews all enforcement correspondence.</div></div>
+      <div class="fld"><div class="fl">SARB</div><div class="fv">Monthly prudential return filed by Finance, dual-signed by CFO and Divan Gerber. All SARB queries channelled through GRC. Any SARB concern about returns escalated to CEO within 4 hours.</div></div>
+      <div class="sec">Proactive disclosure philosophy</div>
+      <div style="padding:12px;background:#e6f5ee;border-radius:8px;font-size:11px;color:#1a6e3c;margin-top:8px;line-height:1.6;">The Group's approach to regulators is proactive disclosure. This means self-reporting control failures and process gaps before regulators discover them. It means attending FIC briefings quarterly rather than only when required. It means filing voluntary disclosures (as in RCF-2025-007) rather than hoping the regulator does not notice. This approach, while sometimes uncomfortable for management, consistently produces better regulatory outcomes than defensive or reactive engagement. The February 2025 FSCA inspection — satisfactory outcome — is evidence of this approach working.</div>
+      <div class="sec">Media and public communications</div>
+      <div class="fld"><div class="fl">Media contact rule</div><div class="fv">GRC staff may not make any media comment on regulatory matters without CEO approval. Any journalist contact is immediately forwarded to the CEO and Communications function.</div></div>
+      <div class="fld"><div class="fl">Social media</div><div class="fv">No GRC team member may post about regulatory matters, enforcement actions, or client situations on any social media platform — including LinkedIn — without GRC Committee approval.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ INCENTIVES ══════════ -->
+<div id="pg-incentives" class="pg">
+  <div class="ph">
+    <div><div class="pt">Incentives and behavioural alignment</div><div class="ps">How remuneration, performance management, and organisational design either reinforce or undermine the risk culture you are trying to build</div></div>
+    <span class="bdg bg2">Governance — King IV aligned</span>
+  </div>
+
+  <div class="blk"><div class="bt">The incentive paradox — the most important GRC problem nobody talks about</div><div class="bb">You can have a perfect GRC framework, a comprehensive policy library, and a beautifully designed control system — and then watch all of it undermined by a bonus structure that rewards a Distribution Advisor purely on sales volume with no compliance modifier. Or a CEO performance contract that measures commercial outcomes without a single risk management metric. Incentives are the most powerful cultural signal in any organisation. They tell people what you actually value — not what your policies say you value. If the remuneration system says "bring in clients", staff will bring in clients. If it also says "within our CDD and conduct standards", they will do both. The GRC programme cannot succeed long-term without incentive alignment.</div></div>
+
+  <div class="two">
+    <div class="card">
+      <div class="ct">Current incentive alignment assessment</div>
+      <div class="three">
+        <div class="incentive-box ib-align">
+          <div class="ib-title">Aligned — reinforcing the right behaviours</div>
+          <div class="ib-body">
+            <strong>CEO performance contract</strong> includes: regulatory compliance score (weighted 15%), GRC maturity target (weighted 10%), and zero-tolerance breach count (hard stop — no bonus if any zero-tolerance breach occurs).<br><br>
+            <strong>GRC team KPIs:</strong> GRC staff performance is assessed on programme outcomes — compliance scores, report timeliness, and finding closure rates — not on process activity. Divan Gerber's KPIs include the risk culture survey score.<br><br>
+            <strong>KI CPD tracking:</strong> Failure to maintain CPD requirements is treated as a performance issue for FSCA Key Individuals — not just an HR administration matter.
+          </div>
+        </div>
+        <div class="incentive-box ib-misalign">
+          <div class="ib-title">Misaligned — creating perverse incentives</div>
+          <div class="ib-body">
+            <strong>Distribution Advisors:</strong> Current incentive structure is primarily volume-based. There is no explicit CDD quality metric or compliance modifier in advisor remuneration. RCF-2025-007 was partly driven by the commercial pressure to activate a high-value investment quickly. This misalignment has not yet been corrected — it is a known gap.<br><br>
+            <strong>HOD bonuses:</strong> HOD annual bonuses are primarily BU financial performance. GRC programme participation (MSA quality, training compliance, incident reporting) is a soft assessment criteria — not a hard modifier. HODs therefore manage their MSA ratings optimistically when under commercial pressure.
+          </div>
+        </div>
+        <div class="incentive-box ib-neutral">
+          <div class="ib-title">Developing — partially aligned</div>
+          <div class="ib-body">
+            <strong>RemCo oversight:</strong> The Board RemCo reviews CEO and ExCo remuneration annually. GRC compliance scores are now provided to RemCo as context for performance assessments — but are not yet formal modifiers in the remuneration framework.<br><br>
+            <strong>All-staff conduct modifier:</strong> The Group's disciplinary code treats POPIA and FICA violations as serious misconduct. This provides a downside consequence for non-compliance — but not an upside incentive for proactive compliance behaviour.
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ct">Recommended behavioural alignment measures</div>
+      <div class="sec">Immediate priorities (FY2025)</div>
+      <div class="chk"><div class="ci cy">✓</div><div class="ck-b"><div class="ck-t">CEO public recognition of early escalators</div><div class="ck-d">When any staff member escalates a concern early that prevents a larger issue, the CEO should acknowledge this — at minimum in the monthly ExCo meeting. This directly addresses the "psychological safety" culture gap (current 2.9/5). No individual needs to be identified by name; the act of escalation should be publicly valued.</div></div></div>
+      <div class="chk"><div class="ci cy">✓</div><div class="ck-b"><div class="ck-t">Add GRC compliance modifier to HOD performance assessments</div><div class="ck-d">Proposed: a 10% GRC compliance modifier in the HOD annual performance assessment covering MSA quality, training completion rate for their team, and incident escalation timeliness. This does not require a remuneration change — it requires a performance management policy update and RemCo endorsement.</div></div></div>
+      <div class="chk"><div class="ci cp">~</div><div class="ck-b"><div class="ck-t">Distribution Advisor compliance qualifier</div><div class="ck-d">Proposed for implementation in FY2026: any Distribution Advisor who generates a CDD-related regulatory finding or control failure in their client portfolio has their sales incentive reduced by 15% for that quarter. This creates a direct financial consequence for CDD quality — not just a training obligation.</div></div></div>
+      <div class="sec">Medium-term (FY2026)</div>
+      <div class="chk"><div class="ci cp">~</div><div class="ck-b"><div class="ck-t">Formal RemCo GRC scorecard integration</div><div class="ck-d">Present a formal GRC performance scorecard to RemCo annually — covering all metrics that should inform remuneration decisions. RemCo formally notes the scorecard before approving CEO and ExCo bonuses. This creates structural accountability at Board level, not just a GRC wish list.</div></div></div>
+      <div class="chk"><div class="ci cp">~</div><div class="ck-b"><div class="ck-t">Risk culture score as a KPI for all senior management</div><div class="ck-d">The annual risk culture survey score (currently 3.2/5, target 3.8/5) becomes a formal KPI for the CEO and all HODs. Each is accountable for the culture score in their area of the business. This creates accountability for culture — not just for compliance scores.</div></div></div>
+      <div class="chk"><div class="ci cp">~</div><div class="ck-b"><div class="ck-t">"GRC Champion" recognition programme</div><div class="ck-d">Quarterly recognition of a staff member who demonstrated exemplary risk or compliance behaviour — early escalation, creative control improvement suggestion, or helping a colleague navigate a compliance question correctly. Recognised by CEO in the all-staff newsletter. No financial component needed — recognition from the top is sufficient.</div></div></div>
+    </div>
+  </div>
+
+  <!-- WHAT GOOD LOOKS LIKE -->
+  <div class="card">
+    <div class="ct">Behavioural markers — what a strong GRC culture looks like in practice</div>
+    <table class="tbl">
+      <thead><tr><th>Behaviour observed</th><th>Role</th><th>What it signals</th><th>Current state (FY2025)</th><th>Target state (FY2026)</th></tr></thead>
+      <tbody>
+        <tr><td>HOD raises a risk to GRC before GRC finds it</td><td>All HODs</td><td>HOD understands their risk ownership role and trusts GRC not to penalise them for transparency</td><td>Occurs approximately 30% of the time</td><td>Occurs more than 70% of the time</td></tr>
+        <tr><td>Staff completes training on first reminder — not after access restriction</td><td>All staff</td><td>Staff understand training is a real obligation, not a box-tick that can be deferred indefinitely</td><td>72% first-reminder completion</td><td>90% first-reminder completion</td></tr>
+        <tr><td>CEO refers to GRC findings positively in ExCo — not as "compliance overhead"</td><td>CEO</td><td>Tone from the top actively reinforces GRC programme as a value-adding function, not a cost centre</td><td>Inconsistent — depends on commercial pressure</td><td>Consistent and explicit in monthly ExCo dashboard review</td></tr>
+        <tr><td>Distribution Advisor escalates a CDD concern before completing onboarding</td><td>Distribution</td><td>Commercial pressure does not override compliance obligations; advisor knows the escalation will be supported</td><td>Rarely without explicit MLCO prompting</td><td>Routine, with MLCO involvement at identification stage</td></tr>
+        <tr><td>HOD gives an honest "partial" MSA rating for a control that is not fully effective</td><td>HODs</td><td>MSA integrity — self-assessment culture where accuracy is more valued than self-preservation</td><td>50% of the time — GRC challenges the other 50%</td><td>80% of the time — GRC challenges only 20%</td></tr>
+        <tr><td>Staff member reports a colleague's potential policy breach via the ethics hotline</td><td>All staff</td><td>Psychological safety — staff believe the system protects them and that reporting is the right thing to do</td><td>1 use in FY2025 (test excluded)</td><td>3–5 genuine uses annually — not because more problems exist, but because trust has increased</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</div>
+
+<script>
+function showPg(id){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nt').forEach(t=>t.classList.remove('active'));
+  document.getElementById('pg-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
